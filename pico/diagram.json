@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Antigravity",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-pi-pico-w", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht_int", "top": -150, "left": 150, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht_ext", "top": -150, "left": 250, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -100, "left": 350, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 100, "left": -100, "attrs": { "color": "green" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 200, "left": 150, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 200, "left": 300, "attrs": {} },
+    { "type": "wokwi-rgb-led", "id": "rgb", "top": 100, "left": 400, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -250, "left": -100, "attrs": { "pins": "i2c" } }
+  ],
+  "connections": [
+    [ "pico:GP15", "dht_int:SDA", "green", [ "v0" ] ],
+    [ "dht_int:VCC", "pico:3V3", "red", [ "v0" ] ],
+    [ "dht_int:GND", "pico:GND.1", "black", [ "v0" ] ],
+    
+    [ "pico:GP14", "dht_ext:SDA", "green", [ "v0" ] ],
+    [ "dht_ext:VCC", "pico:3V3", "red", [ "v0" ] ],
+    [ "dht_ext:GND", "pico:GND.1", "black", [ "v0" ] ],
+    
+    [ "pico:GP16", "pir:OUT", "blue", [ "v0" ] ],
+    [ "pir:VCC", "pico:5V", "red", [ "v0" ] ],
+    [ "pir:GND", "pico:GND.2", "black", [ "v0" ] ],
+    
+    [ "pico:GP17", "btn:1.l", "orange", [ "v0" ] ],
+    [ "btn:2.l", "pico:GND.3", "black", [ "v0" ] ],
+    
+    [ "pico:GP18", "servo:PWM", "yellow", [ "v0" ] ],
+    [ "servo:V+", "pico:5V", "red", [ "v0" ] ],
+    [ "servo:GND", "pico:GND.4", "black", [ "v0" ] ],
+    
+    [ "pico:GP19", "buzzer:PIN", "purple", [ "v0" ] ],
+    [ "buzzer:GND", "pico:GND.5", "black", [ "v0" ] ],
+    
+    [ "pico:GP20", "rgb:R", "red", [ "v0" ] ],
+    [ "pico:GP21", "rgb:G", "green", [ "v0" ] ],
+    [ "pico:GP22", "rgb:B", "blue", [ "v0" ] ],
+    [ "rgb:COM", "pico:GND.6", "black", [ "v0" ] ],
+    
+    [ "pico:GP0", "lcd:SDA", "green", [ "v0" ] ],
+    [ "pico:GP1", "lcd:SCL", "yellow", [ "v0" ] ],
+    [ "lcd:VCC", "pico:5V", "red", [ "v0" ] ],
+    [ "lcd:GND", "pico:GND.7", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

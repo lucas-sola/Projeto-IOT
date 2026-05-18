@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cold Chain | Dashboard IoT</title>
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/style.css">
+    <!-- MQTT.js via CDN -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <!-- Chart.js via CDN para o gráfico -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Smart Cold Chain</h1>
+        <p>Monitoramento e Controle Térmico IoT</p>
+    </header>
+
+    <div class="container">
+        <!-- Status de Conexão MQTT -->
+        <div class="status-bar" id="mqtt-status">
+            Conectando ao Broker MQTT...
+        </div>
+
+        <div class="grid">
+            <!-- Sensores -->
+            <div class="card">
+                <h2>🌡️ Temperaturas</h2>
+                <div class="sensor-value">
+                    <span>Interna:</span>
+                    <strong id="val-temp-in">-- °C</strong>
+                </div>
+                <div class="sensor-value">
+                    <span>Externa:</span>
+                    <strong id="val-temp-out">-- °C</strong>
+                </div>
+                <div class="sensor-value" id="alert-temp" style="color: var(--danger); font-weight: bold; display: none;">
+                    ⚠️ ALERTA: Diferença Crítica!
+                </div>
+            </div>
+
+            <!-- Status do Sistema -->
+            <div class="card">
+                <h2>⚙️ Status do Sistema</h2>
+                <div class="sensor-value">
+                    <span>Movimento (PIR):</span>
+                    <strong id="val-pir">Sem Movimento</strong>
+                </div>
+                <div class="sensor-value">
+                    <span>Porta:</span>
+                    <strong id="val-porta">Fechada</strong>
+                </div>
+                <div class="sensor-value">
+                    <span>Timer Fechamento:</span>
+                    <strong id="val-timer">0s</strong>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="card">
+                <h2>🎮 Painel de Controle</h2>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="enviarComando('ABRIR')">🚪 Abrir Porta (+60s)</button>
+                    <button class="btn btn-danger" onclick="enviarComando('FECHAR')">🔒 Fechar Imediatamente</button>
+                    <button class="btn btn-warning" onclick="enviarComando('RESET_TIMER')">⏱️ Resetar Timer</button>
+                </div>
+            </div>
+            
+            <!-- Gráfico -->
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>📊 Histórico de Temperatura (Últimos 20 pontos)</h2>
+                <canvas id="tempChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/scripts/script.js"></script>
+</body>
+</html>
